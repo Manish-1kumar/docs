@@ -1,7 +1,7 @@
 ---
 title: "<proxy> Element (Network Settings)"
 description: The <proxy> network settings element defines the proxy server options in the .NET Framework. This article includes an example.
-ms.date: "03/30/2017"
+ms.date: "12/03/2026"
 f1_keywords:
   - "http://schemas.microsoft.com/.NetConfiguration/v2.0#configuration/system.net/defaultProxy/proxy"
   - "http://schemas.microsoft.com/.NetConfiguration/v2.0#proxy"
@@ -43,7 +43,7 @@ Defines a proxy server.
 |`bypassonlocal`|Specifies whether the proxy is bypassed for local resources. Local resources include the local server (`http://localhost`, `http://loopback`, or `http://127.0.0.1`) and a URI without a period (`http://webserver`). The default value is `Unspecified`.|
 |`proxyaddress`|Specifies the proxy URI to use.|
 |`scriptLocation`|Specifies the location of the configuration script. Do not use the `bypassonlocal` attribute with this attribute. |
-|`usesystemdefault`|Specifies whether to use system proxy settings. If set to `True`, subsequent attributes will override system proxy settings. The default value is `Unspecified`.|
+|`usesystemdefault`|Specifies whether to use system proxy settings. Even if set to `True`, any other attributes specified explicitly on `<proxy>` override the system proxy settings (unspecified attributes continue to come from the system proxy). If set to `False`, no settings are obtained from the system proxy. The default value is `Unspecified`.|
 
 ### Child Elements
 
