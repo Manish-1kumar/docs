@@ -2,7 +2,7 @@
 title: "NETSDK1138: The target framework is out of support"
 description: How to resolve the `framework out of support' error message.
 ms.topic: error-reference
-ms.date: 07/08/2022
+ms.date: 12/03/2026
 f1_keywords:
 - NETSDK1138
 ---
@@ -19,7 +19,9 @@ To resolve this error, change your project to target a supported version of .NET
 > [!TIP]
 > You can use [GitHub Copilot modernization](../../porting/github-copilot-upgrade/overview.md) to assess, plan, and upgrade your project to a supported version of .NET.
 
-If you want to suppress the message without targeting a later framework, set the MSBuild property `CheckEolTargetFramework` to `false`. You can set it in the project file or by passing `/p:CheckEolTargetFramework=false` to a .NET CLI command, such as `dotnet build`. Here's an example project file:
+The MSBuild property `CheckEolTargetFramework` controls this check. Since its introduction in the .NET 5 SDK, `CheckEolTargetFramework` defaults to `true`, so the warning is enabled automatically. Starting in the .NET 8 SDK, it defaults to `true` only when `OutputType` isn't `Library` (for example, executable apps); class library projects don't raise NETSDK1138 unless you explicitly set `CheckEolTargetFramework` to `true`.
+
+If you want to suppress the message without targeting a later framework, set `CheckEolTargetFramework` to `false`. You can set it in the project file or by passing `/p:CheckEolTargetFramework=false` to a .NET CLI command, such as `dotnet build`. Here's an example project file:
 
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
