@@ -1,7 +1,7 @@
 ---
 title: "Implement a Dispose method"
 description: In this article, learn to implement the Dispose method, which releases unmanaged resources used by your code in .NET.
-ms.date: 10/22/2025
+ms.date: 12/03/2026
 dev_langs:
   - "csharp"
   - "vb"
@@ -151,10 +151,11 @@ The following code demonstrates how to handle unmanaged resources by implementin
 :::code language="vb" source="../../../samples/snippets/visualbasic/VS_Snippets_CLR_System/system.idisposable/vb/safe.vb":::
 
 > [!NOTE]
-> The behavior of the `DisposableBaseWithSafeHandle` class is equivalent to the behavior of the [`DisposableBaseWithFinalizer` class in a previous example](#base-class-with-unmanaged-resources), however the approach demonstrated here is safer:
+> `DisposableBaseWithSafeHandle` replaces the raw unmanaged pointer and finalizer from [`DisposableBaseWithFinalizer`](#base-class-with-unmanaged-resources) with a <xref:System.Runtime.InteropServices.SafeHandle>, making the pattern simpler and safer:
 >
-> - There is no need to implement a finalizer, because <xref:System.Runtime.InteropServices.SafeHandle> will take care of finalization.
-> - There is no need for synchronization to guarantee thread safety. Even though there is a race condition in the `Dispose` implementation of `DisposableBaseWithSafeHandle`, <xref:System.Runtime.InteropServices.SafeHandle> guarantees that <xref:System.Runtime.InteropServices.SafeHandle.ReleaseHandle*?displayProperty=nameWithType> is called only once.
+> - There is no need to implement a finalizer, because <xref:System.Runtime.InteropServices.SafeHandle> handles finalization.
+> - Because the class owns only a <xref:System.Runtime.InteropServices.SafeHandle>, there is no need for synchronization in `Dispose(bool)`. Even if `Dispose` is called concurrently, <xref:System.Runtime.InteropServices.SafeHandle> guarantees that <xref:System.Runtime.InteropServices.SafeHandle.ReleaseHandle*?displayProperty=nameWithType> is called only once.
+> - If your class also owns other managed <xref:System.IDisposable> resources (such as the <xref:System.IO.MemoryStream> shown in [`DisposableBase`](#base-class-with-managed-resources)), use synchronization such as <xref:System.Threading.Interlocked.CompareExchange*?displayProperty=nameWithType> if `Dispose` can be called from multiple threads.
 
 ### Built-in safe handles in .NET
 
