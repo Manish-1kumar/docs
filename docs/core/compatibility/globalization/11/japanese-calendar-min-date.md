@@ -33,6 +33,9 @@ The change was made to reflect the latest Unicode CLDR data ([CLDR-11375](https:
 
 Update any code that depends on the old value of <xref:System.Globalization.JapaneseCalendar.MinSupportedDateTime?displayProperty=nameWithType>. Avoid using Gregorian dates before `1868-10-23` with the <xref:System.Globalization.JapaneseCalendar>.
 
+> [!NOTE]
+> Japan did not adopt the Gregorian calendar until January 1, 1873 (Meiji 6). Prior to that date, the traditional lunisolar Tenpō calendar (with leap months) was used, so <xref:System.Globalization.JapaneseCalendar> should not be used for dates in 1872 (Meiji 5) or earlier. If your application doesn't need to handle historical dates from early Meiji years, consider rejecting them (for example, by throwing an <xref:System.ArgumentOutOfRangeException>) before passing them to <xref:System.Globalization.JapaneseCalendar>.
+
 ## Affected APIs
 
 - <xref:System.Globalization.JapaneseCalendar?displayProperty=fullName>
